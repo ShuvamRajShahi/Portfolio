@@ -1,434 +1,810 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="minimal-light" data-layout="standard">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shuvam Raj Shahi - Creative Developer</title>
-    <meta name="description" content="Maya Chen - Creative developer and designer crafting beautiful digital experiences">
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-    <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-    <!-- Cursor Effect -->
-    <div class="cursor" id="cursor"></div>
-    <div class="cursor-follower" id="cursorFollower"></div>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shuvam Raj Shahi | Portfolio</title>
+  <meta name="description" content="Portfolio of Shuvam Raj Shahi, Computer Engineer undergraduate showcasing projects, experience, education, and skills.">
+  <meta name="author" content="Shuvam Raj Shahi">
+  <link rel="canonical" href="https://shuvamrajshahi.com.np/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="theme-color" content="#2563eb">
 
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="container">
-            <div class="nav-wrapper">
-                <a href="index.html" class="logo">
-                    <span class="logo-text">SRS</span>
-                </a>
-                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                </button>
-                <ul class="nav-menu" id="navMenu">
-                    <li><a href="#home" class="nav-link active">Home</a></li>
-                    <li><a href="about.html" class="nav-link">About</a></li>
-                    <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
-                    <li><a href="reviews.html" class="nav-link">Reviews</a></li>
-                    <li><a href="contact.html" class="nav-link">Contact</a></li>
-                    <li><a href="#contact" class="btn-nav">Let's Talk</a></li>
-                </ul>
-            </div>
+  <!-- Open Graph / social sharing previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shuvamrajshahi.com.np/">
+  <meta property="og:title" content="Shuvam Raj Shahi | Portfolio">
+  <meta property="og:description" content="Computer Engineering undergraduate at Khwopa College of Engineering. Projects, experience, education and skills.">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Google Fonts CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets: custom theme styles, then compiled Tailwind utilities
+       (same order the Tailwind CDN used, so utilities still win ties).
+       tailwind.css is generated - run `npm run build` after editing HTML classes. -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+
+  <!-- Scripts: theme-init runs immediately (no flash of the default theme); script.js after parsing -->
+  <script src="assets/js/theme-init.js"></script>
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body class="antialiased selection:bg-blue-500 selection:text-white">
+
+  <!-- Theme-Matching Custom Cursor Follower -->
+  <div id="cursor-dot" class="cursor-dot"></div>
+  <div id="cursor-ring" class="cursor-ring"></div>
+
+  <!-- ==========================================================================
+       NAVBAR (For Standard & Centered Layouts + Mobile View)
+       ========================================================================== -->
+  <header id="top-nav" class="bg-theme-card border-b border-theme shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Logo / Brand -->
+      <a href="#hero" class="flex items-center space-x-3 group">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 text-white flex items-center justify-center font-bold text-sm shadow-md group-hover:scale-105 transition-transform">
+          SRS
         </div>
+        <!-- REPLACE: Brand Name -->
+        <span class="font-bold text-lg text-theme-primary tracking-tight font-heading">
+          Shuvam Raj Shahi<span class="text-theme-accent">.</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-theme-secondary">
+        <a href="#about" class="hover:text-theme-accent transition-colors">About</a>
+        <a href="#education" class="hover:text-theme-accent transition-colors">Education</a>
+        <a href="#projects" class="hover:text-theme-accent transition-colors">Projects</a>
+        <a href="#experience" class="hover:text-theme-accent transition-colors">Experience</a>
+        <a href="#skills" class="hover:text-theme-accent transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-theme-accent transition-colors">Contact</a>
+      </nav>
+
+      <!-- Action Button & Mobile Menu Toggle -->
+      <div class="flex items-center space-x-3">
+        <!-- REPLACE: Resume Link -->
+        <a href="assets/resume.pdf" target="_blank" rel="noopener" class="btn-accent px-4 py-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
+          <i class="fa-solid fa-file-arrow-down"></i>
+          <span>Resume</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle mobile menu" class="md:hidden p-2 text-theme-secondary hover:text-theme-accent rounded-lg focus:outline-none">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-theme bg-theme-card px-4 pt-2 pb-4 space-y-2 text-sm font-medium text-theme-secondary">
+      <a href="#about" class="block py-2 hover:text-theme-accent">About</a>
+      <a href="#education" class="block py-2 hover:text-theme-accent">Education</a>
+      <a href="#projects" class="block py-2 hover:text-theme-accent">Projects</a>
+      <a href="#experience" class="block py-2 hover:text-theme-accent">Experience</a>
+      <a href="#skills" class="block py-2 hover:text-theme-accent">Skills</a>
+      <a href="#contact" class="block py-2 hover:text-theme-accent">Contact</a>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       SIDEBAR NAVIGATOR (Visible ONLY when Layout = Sidebar on Desktop)
+       ========================================================================== -->
+  <aside id="sidebar-nav" class="bg-theme-card border-r border-theme p-6 overflow-y-auto hidden">
+    <!-- Sidebar Header -->
+    <div class="flex flex-col items-center text-center pb-6 border-b border-theme">
+      <!-- Avatar Placeholder -->
+      <!-- REPLACE: Profile Image -->
+      <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-cyan-500 via-blue-600 to-purple-600 p-1 mb-4 shadow-lg">
+        <div class="w-full h-full rounded-full bg-theme-card flex items-center justify-center">
+          <i class="fa-solid fa-user-graduate text-4xl text-theme-accent"></i>
+        </div>
+      </div>
+      <!-- REPLACE: Name & Headline -->
+      <h2 class="text-xl font-bold text-theme-primary font-heading">Shuvam Raj Shahi</h2>
+      <p class="text-xs text-theme-accent font-medium mt-1">Bachelor of Computer Engineering @ Khwopa</p>
+      <span class="inline-block px-3 py-1 mt-3 text-xs badge-theme">Undergraduate</span>
+    </div>
+
+    <!-- Sidebar Navigation Links -->
+    <nav class="py-6 flex-1 space-y-1 text-sm font-medium">
+      <a href="#hero" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-theme-secondary hover:text-theme-accent hover:bg-theme-secondary transition-all">
+        <i class="fa-solid fa-house w-5 text-center text-theme-accent"></i> Home
+      </a>
+      <a href="#about" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-theme-secondary hover:text-theme-accent hover:bg-theme-secondary transition-all">
+        <i class="fa-solid fa-user w-5 text-center text-theme-accent"></i> About
+      </a>
+      <a href="#education" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-theme-secondary hover:text-theme-accent hover:bg-theme-secondary transition-all">
+        <i class="fa-solid fa-graduation-cap w-5 text-center text-theme-accent"></i> Education
+      </a>
+      <a href="#projects" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-theme-secondary hover:text-theme-accent hover:bg-theme-secondary transition-all">
+        <i class="fa-solid fa-laptop-code w-5 text-center text-theme-accent"></i> Projects
+      </a>
+      <a href="#experience" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-theme-secondary hover:text-theme-accent hover:bg-theme-secondary transition-all">
+        <i class="fa-solid fa-briefcase w-5 text-center text-theme-accent"></i> Experience
+      </a>
+      <a href="#skills" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-theme-secondary hover:text-theme-accent hover:bg-theme-secondary transition-all">
+        <i class="fa-solid fa-screwdriver-wrench w-5 text-center text-theme-accent"></i> Skills
+      </a>
+      <a href="#contact" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-theme-secondary hover:text-theme-accent hover:bg-theme-secondary transition-all">
+        <i class="fa-solid fa-envelope w-5 text-center text-theme-accent"></i> Contact
+      </a>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-images">
-                    <div class="hero-image-main">
-                        <div class="image-frame">
-                            <svg viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <linearGradient id="heroGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" style="stop-color:#7c5cff;stop-opacity:0.28" />
-                                        <stop offset="100%" style="stop-color:#e2558c;stop-opacity:0.28" />
-                                    </linearGradient>
-                                </defs>
-                                <rect x="50" y="50" width="300" height="400" rx="20" fill="url(#heroGrad1)"/>
-                                <circle cx="200" cy="180" r="60" fill="#7c5cff" opacity="0.6"/>
-                                <circle cx="200" cy="320" r="40" fill="#e2558c" opacity="0.5"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="hero-image-float">
-                        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="100" cy="100" r="80" stroke="#7c5cff" stroke-width="2" opacity="0.3"/>
-                            <circle cx="100" cy="100" r="50" fill="#e2558c" opacity="0.4"/>
-                        </svg>
-                    </div>
-                </div>
-                <div class="hero-text">
-                    <p class="hero-greeting" data-aos="fade-up">Hi, I'm Shuvam</p>
-                    <h1 class="hero-title" data-aos="fade-up" data-aos-delay="100">
-                        Crafting Digital <span class="gradient-text">Experiences</span> That Inspire
-                    </h1>
-                    <p class="hero-description" data-aos="fade-up" data-aos-delay="200">
-                        Welcome to my creative space. I'm a passionate developer and designer dedicated to building innovative digital solutions that blend aesthetics with functionality.
-                    </p>
-                    <div class="hero-cta" data-aos="fade-up" data-aos-delay="300">
-                        <a href="portfolio.html" class="btn-primary">
-                            View My Work
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- Sidebar Footer Social Icons -->
+    <div class="pt-6 border-t border-theme text-center">
+      <!-- REPLACE: Social Links -->
+      <div class="flex justify-center space-x-4 text-lg text-theme-secondary">
+        <a href="https://github.com/ShuvamRajShahi" target="_blank" aria-label="GitHub" class="hover:text-theme-accent transition-colors"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/shuvam-raj-shahi" target="_blank" aria-label="LinkedIn" class="hover:text-theme-accent transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="mailto:happysrs333@gmail.com" aria-label="Email" class="hover:text-theme-accent transition-colors"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+      <!-- REPLACE: Resume Button -->
+      <a href="assets/resume.pdf" target="_blank" rel="noopener" class="btn-accent w-full mt-4 py-2 text-xs font-semibold inline-flex justify-center items-center gap-2">
+        <i class="fa-solid fa-file-arrow-down"></i> Download Resume
+      </a>  
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================== -->
+  <main id="main-container" class="py-10 transition-all duration-300">
+
+    <!-- ----------------------------------------------------------------------
+         HERO SECTION
+         ---------------------------------------------------------------------- -->
+    <!-- REPLACE: Hero Section Content -->
+    <section id="hero" class="hero-section mb-16 pt-4">
+      <div class="hero-layout">
         
-        <!-- Social Links -->
-        <div class="social-sidebar">
-            <a href="#" class="social-link" aria-label="GitHub">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                </svg>
+        <!-- Text Content -->
+        <div class="flex-1 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold badge-theme">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Seeking Full-Time Software Engineering Roles (2026)
+          </div>
+          
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-theme-primary tracking-tight font-heading leading-tight">
+            Hi, I'm <span class="text-theme-accent">Shuvam Raj Shahi</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl font-medium text-theme-secondary leading-relaxed">
+            Bachelor in Computer Engineering at Khwopa Engineering College.
+          </p>
+
+          <p class="text-sm sm:text-base text-theme-muted max-w-2xl leading-relaxed">
+            I design and build high-performance web applications, distributed backend services, and machine learning systems with a passion for clean code and intuitive user interfaces.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-4">
+            <a href="#projects" class="btn-accent px-6 py-3 text-sm font-semibold inline-flex items-center gap-2">
+              <span>View Projects</span>
+              <i class="fa-solid fa-arrow-right"></i>
             </a>
-            <a href="#" class="social-link" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                </svg>
+
+            <a href="#contact" class="btn-outline px-6 py-3 text-sm font-semibold inline-flex items-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Get In Touch</span>
             </a>
-            <a href="#" class="social-link" aria-label="Twitter">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
-                </svg>
+
+            <a href="assets/resume.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-theme-secondary hover:text-theme-accent transition-colors">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span>Resume (PDF)</span>
             </a>
-            <a href="#" class="social-link" aria-label="Dribbble">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0c-6.628 0-12 5.373-12 12s5.372 12 12 12 12-5.373 12-12-5.372-12-12-12zm9.885 11.441c-2.575-.422-4.943-.445-7.103-.073-.244-.563-.497-1.125-.767-1.68 2.31-1 4.165-2.358 5.548-4.082 1.35 1.594 2.197 3.619 2.322 5.835zm-3.842-7.282c-1.205 1.554-2.868 2.783-4.986 3.68-1.016-1.861-2.178-3.676-3.488-5.438.779-.197 1.591-.314 2.431-.314 2.275 0 4.368.779 6.043 2.072zm-10.516-.993c1.331 1.742 2.511 3.538 3.537 5.381-2.43.715-5.331 1.082-8.684 1.105.692-2.835 2.601-5.193 5.147-6.486zm-5.525 8.834l.015.351c3.575 0 6.804-.378 9.685-1.134.295.647.576 1.308.842 1.976-2.254.763-4.205 1.861-5.845 3.287-1.544-1.542-2.527-3.647-2.697-5.98zm4.725 7.61c1.384-1.334 3.112-2.341 5.177-3.001 1.041 2.697 1.842 5.576 2.391 8.638-1.033.426-2.162.664-3.348.664-2.446 0-4.654-1.043-6.22-2.701zm9.567 2.442c-.472-2.815-1.211-5.503-2.208-8.056 2.007-.344 4.191-.303 6.569.116-.412 3.24-2.088 6.063-4.361 7.94z"/>
-                </svg>
-            </a>
-            <a href="#" class="social-link" aria-label="Behance">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988h-6.466v-14.967h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/>
-                </svg>
-            </a>
-            <a href="#" class="social-link" aria-label="Instagram">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                </svg>
-            </a>
+          </div>
+
+          <!-- Quick Social Icons -->
+          <div class="flex items-center space-x-5 pt-3 text-xl text-theme-muted">
+            <a href="https://github.com/ShuvamRajShahi" target="_blank" class="hover:text-theme-accent transition-colors" title="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/shuvam-raj-shahi" target="_blank" class="hover:text-theme-accent transition-colors" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="mailto:happysrs333@gmail.com" class="hover:text-theme-accent transition-colors" title="Email"><i class="fa-solid fa-envelope"></i></a>
+          </div>
         </div>
 
-        <!-- Scroll Indicator -->
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <div class="scroll-line"></div>
+        <!-- Avatar / Photo Placeholder -->
+        <!-- need to upload photo -->
+        <div class="relative shrink-0">
+          <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-tr from-blue-600 via-teal-400 to-indigo-600 p-1.5 shadow-2xl">
+            <div class="w-full h-full rounded-full bg-theme-card flex flex-col items-center justify-center text-center p-2 border-2 border-theme overflow-hidden">
+              <!-- Generic 100x100 gradient avatar icon -->
+              <i class="fa-solid fa-user-graduate text-5xl sm:text-6xl text-theme-accent"></i>
+              <span class="text-[10px] uppercase font-bold tracking-wider text-theme-muted mt-1">Photo Here</span>
+            </div>
+          </div>
+          <div class="absolute -bottom-2 -right-2 bg-theme-card border border-theme px-3 py-1 rounded-full text-xs font-bold text-theme-accent shadow-md">
+            Grad 2026 🎓
+          </div>
         </div>
+
+      </div>
     </section>
 
-    <!-- About Preview Section -->
-    <section class="about-preview">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag" data-aos="fade-up">About Me</span>
-                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Passion Meets <span class="gradient-text">Purpose</span></h2>
+    <!-- ----------------------------------------------------------------------
+         ABOUT SECTION
+         ---------------------------------------------------------------------- -->
+    <!-- REPLACE: About Section Content -->
+    <section id="about" class="mb-16 scroll-mt-20">
+      <div class="section-header">
+        <h2 class="text-2xl sm:text-3xl font-bold text-theme-primary font-heading tracking-tight">About Me</h2>
+        <div class="w-12 h-1 bg-theme-accent rounded-full mt-2 inline-block"></div>
+      </div>
+
+      <div class="card-theme p-6 sm:p-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Bio Narrative -->
+          <div class="md:col-span-2 space-y-4 text-theme-secondary leading-relaxed text-sm sm:text-base">
+            <p>
+              Hello! I'm an undergraduate student pursuing a Bachelor of <strong>Computer Engineering</strong> with an Artificial Intelligence concentration and a minor in <strong>Statistics</strong> at Stanford University.
+            </p>
+            <p>
+              My academic interests center on modern web architecture, cloud-native distributed infrastructure, and practical application of large language models. Beyond coursework, I lead our campus ACM chapter's web dev committee and mentor younger CS students.
+            </p>
+            <p>
+              When I'm not coding or reading research papers, you can find me competing in weekend hackathons, playing ultimate frisbee, or experimenting with generative audio synthesis.
+            </p>
+          </div>
+
+          <!-- Quick Info Box -->
+          <div class="bg-theme-secondary p-5 rounded-theme border border-theme space-y-3 text-sm">
+            <h3 class="font-bold text-theme-primary font-heading border-b border-theme pb-2 text-base">Quick Facts</h3>
+            <div>
+              <span class="text-theme-muted text-xs uppercase font-semibold block">College</span>
+              <span class="font-medium text-theme-primary">Khwopa College of Engineering</span>
             </div>
-            <div class="about-content">
-                <div class="about-text" data-aos="fade-right">
-                    <p>With over 6 years of experience in design and development, I specialize in creating seamless user experiences that bridge the gap between creativity and technology.</p>
-                    <p>My approach combines strategic thinking with artistic vision, ensuring every project not only looks stunning but achieves its business objectives.</p>
-                    <a href="about.html" class="text-link">
-                        Learn more about my journey
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </a>
-                </div>
-                <div class="about-stats" data-aos="fade-left">
-                    <div class="stat-item">
-                        <h3 class="stat-number" data-target="50">0</h3>
-                        <p class="stat-label">Projects Completed</p>
-                    </div>
-                    <div class="stat-item">
-                        <h3 class="stat-number" data-target="35">0</h3>
-                        <p class="stat-label">Happy Clients</p>
-                    </div>
-                    <div class="stat-item">
-                        <h3 class="stat-number" data-target="8">0</h3>
-                        <p class="stat-label">Awards Won</p>
-                    </div>
-                    <div class="stat-item">
-                        <h3 class="stat-number" data-target="6">0</h3>
-                        <p class="stat-label">Years Experience</p>
-                    </div>
-                </div>
+            <div>
+              <span class="text-theme-muted text-xs uppercase font-semibold block">Major</span>
+              <span class="font-medium text-theme-primary">B.E. Computer Engineering</span>
             </div>
+            <div>
+              <span class="text-theme-muted text-xs uppercase font-semibold block">Expected Graduation</span>
+              <span class="font-medium text-theme-primary">2027</span>
+            </div>
+            <div>
+              <span class="text-theme-muted text-xs uppercase font-semibold block">Location</span>
+              <span class="font-medium text-theme-primary">Bhaktapur, Nepal</span>
+            </div>
+          </div>
+
         </div>
+      </div>
     </section>
 
-    <!-- Services Section -->
-    <section class="services">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag" data-aos="fade-up">What I Do</span>
-                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Services I <span class="gradient-text">Offer</span></h2>
-            </div>
-            <div class="services-grid">
-                <div class="service-card" data-aos="fade-up">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="8" y="16" width="48" height="36" rx="4" stroke="currentColor" stroke-width="2"/>
-                            <path d="M8 28H56M20 36H44M24 44H40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="service-title">Web Development</h3>
-                    <p class="service-description">Building responsive, performant websites using modern technologies and best practices.</p>
-                </div>
-                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="16" y="8" width="32" height="48" rx="4" stroke="currentColor" stroke-width="2"/>
-                            <circle cx="32" cy="48" r="2" fill="currentColor"/>
-                            <path d="M24 16H40M24 24H40M24 32H36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="service-title">UI/UX Design</h3>
-                    <p class="service-description">Crafting intuitive interfaces that delight users and drive engagement.</p>
-                </div>
-                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 32L20 24L28 32L44 16M44 16V28M44 16H32" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <rect x="8" y="8" width="48" height="48" rx="4" stroke="currentColor" stroke-width="2"/>
-                        </svg>
-                    </div>
-                    <h3 class="service-title">Brand Identity</h3>
-                    <p class="service-description">Creating cohesive visual identities that resonate with your audience.</p>
-                </div>
-            </div>
+    <!-- ----------------------------------------------------------------------
+         EDUCATION SECTION
+         ---------------------------------------------------------------------- -->
+    <section id="education" class="mb-16 scroll-mt-20">
+      <div class="section-header">
+        <h2 class="text-2xl sm:text-3xl font-bold text-theme-primary font-heading tracking-tight">Education</h2>
+        <div class="w-12 h-1 bg-theme-accent rounded-full mt-2 inline-block"></div>
+      </div>
+
+      <div class="card-theme p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-theme gap-4">
+          <div>
+            <span class="badge-theme px-3 py-1 text-xs">Undergraduate Candidate</span>
+            <h3 class="text-xl font-bold text-theme-primary font-heading mt-2">Khwopa College of Engineering</h3>
+            <p class="text-theme-secondary text-sm font-medium">Bachelor of Engineering in Computer Engineering</p>
+          </div>
+          <div class="text-left md:text-right">
+            <span class="text-sm font-bold text-theme-accent block">2025 — Expected 2027</span>
+          </div>
         </div>
+
+        <!-- Relevant Coursework -->
+        <div class="pt-6">
+          <h4 class="text-sm font-bold text-theme-primary uppercase tracking-wider mb-3">Relevant Coursework</h4>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">Data Structures & Algorithms</span>
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">Distributed Systems</span>
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">Deep Learning & Computer Vision</span>
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">Web Applications Engineering</span>
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">Operating Systems</span>
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">Database Management Systems</span>
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">Linear Algebra & Probability</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Featured Work Section -->
-    <section class="featured-work">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag" data-aos="fade-up">Portfolio</span>
-                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Featured <span class="gradient-text">Projects</span></h2>
+    <!-- ----------------------------------------------------------------------
+         PROJECTS SECTION
+         ---------------------------------------------------------------------- -->
+    <!-- REPLACE: Projects Cards -->
+    <section id="projects" class="mb-16 scroll-mt-20">
+      <div class="section-header">
+        <h2 class="text-2xl sm:text-3xl font-bold text-theme-primary font-heading tracking-tight">Featured Projects</h2>
+        <div class="w-12 h-1 bg-theme-accent rounded-full mt-2 inline-block"></div>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <div class="card-theme p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-theme-accent uppercase tracking-wider">AI / Web Application</span>
+              <div class="flex space-x-3 text-base text-theme-muted">
+                <a href="https://github.com" target="_blank" class="hover:text-theme-accent transition-colors" title="GitHub Repo"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="hover:text-theme-accent transition-colors" title="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              </div>
             </div>
-            <div class="work-grid">
-                <article class="work-card" data-aos="fade-up">
-                    <div class="work-image">
-                        <div class="placeholder-work" style="background: linear-gradient(135deg, #7c5cff 0%, #5538d1 100%);">
-                            <span>E-Commerce</span>
-                        </div>
-                        <div class="work-overlay">
-                            <a href="portfolio.html" class="work-link">View Project</a>
-                        </div>
-                    </div>
-                    <div class="work-info">
-                        <h3 class="work-title">Fashion E-commerce Platform</h3>
-                        <p class="work-category">Web Development • UI/UX</p>
-                    </div>
-                </article>
-                <article class="work-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="work-image">
-                        <div class="placeholder-work" style="background: linear-gradient(135deg, #e2558c 0%, #be4f7b 100%);">
-                            <span>Mobile App</span>
-                        </div>
-                        <div class="work-overlay">
-                            <a href="portfolio.html" class="work-link">View Project</a>
-                        </div>
-                    </div>
-                    <div class="work-info">
-                        <h3 class="work-title">Fitness Tracking App</h3>
-                        <p class="work-category">App Design • Branding</p>
-                    </div>
-                </article>
-                <article class="work-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="work-image">
-                        <div class="placeholder-work" style="background: linear-gradient(135deg, #1fb6d5 0%, #0e8fb3 100%);">
-                            <span>Dashboard</span>
-                        </div>
-                        <div class="work-overlay">
-                            <a href="portfolio.html" class="work-link">View Project</a>
-                        </div>
-                    </div>
-                    <div class="work-info">
-                        <h3 class="work-title">Analytics Dashboard</h3>
-                        <p class="work-category">Web Development • Data Viz</p>
-                    </div>
-                </article>
-            </div>
-            <div class="section-cta" data-aos="fade-up">
-                <a href="portfolio.html" class="btn-primary">
-                    View All Projects
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </a>
-            </div>
+            <h3 class="text-lg font-bold text-theme-primary font-heading group-hover:text-theme-accent transition-colors">NeuralNotes - AI Study Assistant</h3>
+            <p class="text-xs sm:text-sm text-theme-muted mt-2 leading-relaxed">
+              Intelligent lecture study companion that automatically generates real-time summaries, flashcards, and semantic vector search over audio transcripts. Used by 1,200+ active campus students.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-theme flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 text-[11px] rounded bg-theme-secondary border border-theme font-medium text-theme-secondary">React</span>
+            <span class="px-2.5 py-1 text-[11px] rounded bg-theme-secondary border border-theme font-medium text-theme-secondary">Python FastAPI</span>
+            <span class="px-2.5 py-1 text-[11px] rounded bg-theme-secondary border border-theme font-medium text-theme-secondary">PyTorch</span>
+            <span class="px-2.5 py-1 text-[11px] rounded bg-theme-secondary border border-theme font-medium text-theme-secondary">Tailwind</span>
+          </div>
         </div>
+
+        <!-- Project 2 -->
+        <div class="card-theme p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-theme-accent uppercase tracking-wider">DevOps / Cloud</span>
+              <div class="flex space-x-3 text-base text-theme-muted">
+                <a href="https://github.com" target="_blank" class="hover:text-theme-accent transition-colors" title="GitHub Repo"><i class="fa-brands fa-github"></i></a>
+              </div>
+            </div>
+            <h3 class="text-lg font-bold text-theme-primary font-heading group-hover:text-theme-accent transition-colors">CloudPulse - Infra Monitor</h3>
+            <p class="text-xs sm:text-sm text-theme-muted mt-2 leading-relaxed">
+              Low-latency microservices monitoring agent with real-time dashboarding, automated anomaly detection, and custom alerting via WebSockets.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-theme flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 text-[11px] rounded bg-theme-secondary border border-theme font-medium text-theme-secondary">Go</span>
+            <span class="px-2.5 py-1 text-[11px] rounded bg-theme-secondary border border-theme font-medium text-theme-secondary">Docker</span>
+            <span class="px-2.5 py-1 text-[11px] rounded bg-theme-secondary border border-theme font-medium text-theme-secondary">Prometheus</span>
+            <span class="px-2.5 py-1 text-[11px] rounded bg-theme-secondary border border-theme font-medium text-theme-secondary">Vue.js</span>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="card-theme p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-theme-accent uppercase tracking-wider">Full-Stack / Agile</span>
+              <div class="flex space-x-3 text-base text-theme-muted">
+                <a href="https://github.com" target="_blank" class="hover:text-theme-accent transition-colors" title="GitHub Repo"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="hover:text-theme-accent transition-colors" title="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              </div>
+            </div>
+            <h3 class="text-lg font-bold text-theme-primary font-heading group-hover:text-theme-accent transition-colors">DevFlow - Project Suite</h3>
+            <p class="text-xs sm:text-sm text-theme-muted mt-2 leading-relaxed">
+              Collaborative Kanban task management web application built for student hackathon teams, featuring live cursor synchronization and Git integration.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-theme flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 text-[11px] rounded bg-theme-secondary border border-theme font-medium text-theme-secondary">TypeScript</span>
+            <span class="px-2.5 py-1 text-[11px] rounded bg-theme-secondary border border-theme font-medium text-theme-secondary">Next.js</span>
+            <span class="px-2.5 py-1 text-[11px] rounded bg-theme-secondary border border-theme font-medium text-theme-secondary">PostgreSQL</span>
+            <span class="px-2.5 py-1 text-[11px] rounded bg-theme-secondary border border-theme font-medium text-theme-secondary">Prisma</span>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="card-theme p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-theme-accent uppercase tracking-wider">Algorithms / Sustainability</span>
+              <div class="flex space-x-3 text-base text-theme-muted">
+                <a href="https://github.com" target="_blank" class="hover:text-theme-accent transition-colors" title="GitHub Repo"><i class="fa-brands fa-github"></i></a>
+              </div>
+            </div>
+            <h3 class="text-lg font-bold text-theme-primary font-heading group-hover:text-theme-accent transition-colors">EcoRoute - Green Navigation</h3>
+            <p class="text-xs sm:text-sm text-theme-muted mt-2 leading-relaxed">
+              Graph routing engine optimizing urban vehicle routes for minimum carbon footprint based on real-time traffic and terrain gradient models.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-theme flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 text-[11px] rounded bg-theme-secondary border border-theme font-medium text-theme-secondary">Rust</span>
+            <span class="px-2.5 py-1 text-[11px] rounded bg-theme-secondary border border-theme font-medium text-theme-secondary">Python</span>
+            <span class="px-2.5 py-1 text-[11px] rounded bg-theme-secondary border border-theme font-medium text-theme-secondary">OpenStreetMap</span>
+          </div>
+        </div>
+
+      </div>
     </section>
 
-    <!-- Testimonials Section -->
-    <section class="testimonials">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag" data-aos="fade-up">Testimonials</span>
-                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">What Clients <span class="gradient-text">Say</span></h2>
+    <!-- ----------------------------------------------------------------------
+         EXPERIENCE SECTION (Timeline Format)
+         ---------------------------------------------------------------------- -->
+    <!-- REPLACE: Experience Timeline Items -->
+    <section id="experience" class="mb-16 scroll-mt-20">
+      <div class="section-header">
+        <h2 class="text-2xl sm:text-3xl font-bold text-theme-primary font-heading tracking-tight">Experience & Leadership</h2>
+        <div class="w-12 h-1 bg-theme-accent rounded-full mt-2 inline-block"></div>
+      </div>
+
+      <div class="relative border-l-2 border-theme ml-3 sm:ml-6 space-y-8">
+        
+        <!-- Timeline Item 1 -->
+        <div class="relative pl-6 sm:pl-8 group">
+          <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-theme-accent border-4 border-theme-primary group-hover:scale-125 transition-transform"></div>
+          <div class="card-theme p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+              <h3 class="text-base sm:text-lg font-bold text-theme-primary font-heading">Software Engineering Intern</h3>
+              <span class="text-xs font-semibold badge-theme px-3 py-1 self-start sm:self-auto">Summer 2025</span>
             </div>
-            <div class="testimonials-slider" data-aos="fade-up" data-aos-delay="200">
-                <div class="testimonial-track" id="testimonialTrack">
-                    <div class="testimonial-card">
-                        <div class="testimonial-content">
-                            <div class="quote-icon">"</div>
-                            <p class="testimonial-text">Maya's work exceeded all expectations. Her attention to detail and creative vision transformed our online presence completely. Highly recommended!</p>
-                            <div class="testimonial-author">
-                                <div class="author-avatar">
-                                    <span>JW</span>
-                                </div>
-                                <div class="author-info">
-                                    <h4 class="author-name">James Wilson</h4>
-                                    <p class="author-role">CEO, TechStart Inc.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="testimonial-card">
-                        <div class="testimonial-content">
-                            <div class="quote-icon">"</div>
-                            <p class="testimonial-text">Working with Maya was a game-changer for our brand. She brought fresh perspectives and delivered exceptional results on time and within budget.</p>
-                            <div class="testimonial-author">
-                                <div class="author-avatar">
-                                    <span>SK</span>
-                                </div>
-                                <div class="author-info">
-                                    <h4 class="author-name">Sarah Kim</h4>
-                                    <p class="author-role">Founder, Creative Studio</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="testimonial-card">
-                        <div class="testimonial-content">
-                            <div class="quote-icon">"</div>
-                            <p class="testimonial-text">Professional, creative, and incredibly talented. Maya turned our vision into reality with stunning design and flawless execution.</p>
-                            <div class="testimonial-author">
-                                <div class="author-avatar">
-                                    <span>MR</span>
-                                </div>
-                                <div class="author-info">
-                                    <h4 class="author-name">Michael Rodriguez</h4>
-                                    <p class="author-role">Marketing Director, GrowthCo</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="slider-controls">
-                    <button class="slider-btn" id="prevBtn" aria-label="Previous testimonial">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <path d="M15 18l-6-6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                    <div class="slider-dots" id="testimonialDots"></div>
-                    <button class="slider-btn" id="nextBtn" aria-label="Next testimonial">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <path d="M9 18l6-6-6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
+            <p class="text-xs sm:text-sm font-medium text-theme-accent mb-3">TechCorp Systems • San Francisco, CA</p>
+            <ul class="list-disc list-inside text-xs sm:text-sm text-theme-muted space-y-1.5 leading-relaxed">
+              <li>Architected and deployed a microservice caching layer handling 50,000+ API requests/min using Redis & Go.</li>
+              <li>Reduced end-to-end database query latency by 35% across core customer analytics endpoints.</li>
+              <li>Collaborated with product designers to implement responsive, accessible UI components in React.</li>
+            </ul>
+          </div>
         </div>
+
+        <!-- Timeline Item 2 -->
+        <div class="relative pl-6 sm:pl-8 group">
+          <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-theme-accent border-4 border-theme-primary group-hover:scale-125 transition-transform"></div>
+          <div class="card-theme p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+              <h3 class="text-base sm:text-lg font-bold text-theme-primary font-heading">Undergraduate Research Assistant</h3>
+              <span class="text-xs font-semibold badge-theme px-3 py-1 self-start sm:self-auto">Fall 2024 — Present</span>
+            </div>
+            <p class="text-xs sm:text-sm font-medium text-theme-accent mb-3">Stanford AI & HCI Lab • Stanford, CA</p>
+            <ul class="list-disc list-inside text-xs sm:text-sm text-theme-muted space-y-1.5 leading-relaxed">
+              <li>Investigated transformer model quantization techniques for low-power IoT edge hardware.</li>
+              <li>Co-authored research paper submitted to NeurIPS workshop on lightweight neural architectures.</li>
+              <li>Engineered synthetic benchmark dataset generation pipeline in Python & PyTorch.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Timeline Item 3 -->
+        <div class="relative pl-6 sm:pl-8 group">
+          <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-theme-accent border-4 border-theme-primary group-hover:scale-125 transition-transform"></div>
+          <div class="card-theme p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+              <h3 class="text-base sm:text-lg font-bold text-theme-primary font-heading">Head Peer Tutor & Teaching Assistant</h3>
+              <span class="text-xs font-semibold badge-theme px-3 py-1 self-start sm:self-auto">Spring 2024 — Present</span>
+            </div>
+            <p class="text-xs sm:text-sm font-medium text-theme-accent mb-3">Department of Computer Science • Stanford, CA</p>
+            <ul class="list-disc list-inside text-xs sm:text-sm text-theme-muted space-y-1.5 leading-relaxed">
+              <li>Lead weekly office hours and review sessions for 150+ students in Data Structures (CS 106B).</li>
+              <li>Graded weekly programming assignments in C++ and provided actionable code optimization feedback.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="contact-content">
-                <div class="contact-info" data-aos="fade-right">
-                    <span class="section-tag">Get In Touch</span>
-                    <h2 class="section-title">Let's Create Something <span class="gradient-text">Amazing</span></h2>
-                    <p class="contact-description">Have a project in mind? I'd love to hear about it. Let's discuss how we can bring your vision to life.</p>
-                    <div class="contact-details">
-                        <div class="contact-item">
-                            <div class="contact-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                    <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h4>Email</h4>
-                                <p>hello@mayachen.dev</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <div class="contact-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <circle cx="12" cy="10" r="3" stroke-width="2"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h4>Location</h4>
-                                <p>New York, NY</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <form class="contact-form" id="contactForm" data-aos="fade-left">
-                    <div class="form-group">
-                        <input type="text" id="name" name="name" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" id="email" name="email" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="text" id="subject" name="subject" placeholder="Subject" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
-                    </div>
-                    <button type="submit" class="btn-primary btn-full">
-                        Send Message
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                </form>
+    <!-- ----------------------------------------------------------------------
+         SKILLS SECTION
+         ---------------------------------------------------------------------- -->
+    <!-- REPLACE: Skills List -->
+    <section id="skills" class="mb-16 scroll-mt-20">
+      <div class="section-header">
+        <h2 class="text-2xl sm:text-3xl font-bold text-theme-primary font-heading tracking-tight">Technical Skills</h2>
+        <div class="w-12 h-1 bg-theme-accent rounded-full mt-2 inline-block"></div>
+      </div>
+
+      <div class="skills-grid grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Skill Category 1: Languages -->
+        <div class="card-theme p-6">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-theme-secondary flex items-center justify-center text-theme-accent border border-theme text-lg">
+              <i class="fa-solid fa-code"></i>
             </div>
+            <h3 class="text-base font-bold text-theme-primary font-heading">Languages</h3>
+          </div>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="flex justify-between items-center"><span class="text-theme-secondary">Python</span> <span class="text-xs font-semibold text-theme-accent">Advanced</span></div>
+            <div class="w-full bg-theme-secondary rounded-full h-1.5"><div class="bg-theme-accent h-1.5 rounded-full w-[90%]"></div></div>
+
+            <div class="flex justify-between items-center pt-1"><span class="text-theme-secondary">TypeScript / JavaScript</span> <span class="text-xs font-semibold text-theme-accent">Advanced</span></div>
+            <div class="w-full bg-theme-secondary rounded-full h-1.5"><div class="bg-theme-accent h-1.5 rounded-full w-[88%]"></div></div>
+
+            <div class="flex justify-between items-center pt-1"><span class="text-theme-secondary">C++ / C</span> <span class="text-xs font-semibold text-theme-accent">Proficient</span></div>
+            <div class="w-full bg-theme-secondary rounded-full h-1.5"><div class="bg-theme-accent h-1.5 rounded-full w-[80%]"></div></div>
+
+            <div class="flex justify-between items-center pt-1"><span class="text-theme-secondary">Java & SQL</span> <span class="text-xs font-semibold text-theme-accent">Proficient</span></div>
+            <div class="w-full bg-theme-secondary rounded-full h-1.5"><div class="bg-theme-accent h-1.5 rounded-full w-[82%]"></div></div>
+          </div>
         </div>
+
+        <!-- Skill Category 2: Frameworks & Libs -->
+        <div class="card-theme p-6">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-theme-secondary flex items-center justify-center text-theme-accent border border-theme text-lg">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <h3 class="text-base font-bold text-theme-primary font-heading">Frameworks & Web</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">React.js</span>
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">Next.js</span>
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">Node.js / Express</span>
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">FastAPI</span>
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">PyTorch</span>
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">Tailwind CSS</span>
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">REST & GraphQL</span>
+          </div>
+        </div>
+
+        <!-- Skill Category 3: Tools & Infra -->
+        <div class="card-theme p-6">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-theme-secondary flex items-center justify-center text-theme-accent border border-theme text-lg">
+              <i class="fa-solid fa-gears"></i>
+            </div>
+            <h3 class="text-base font-bold text-theme-primary font-heading">Tools & Platforms</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">Git / GitHub</span>
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">Docker</span>
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">AWS (S3, EC2, Lambda)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">PostgreSQL & MongoDB</span>
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">Linux / Unix CLI</span>
+            <span class="px-3 py-1.5 rounded-lg bg-theme-secondary border border-theme font-medium text-theme-secondary">CI/CD Pipelines</span>
+          </div>
+        </div>
+
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <span class="logo-text">MC</span>
-                    <p>Crafting digital experiences with passion and precision.</p>
-                </div>
-                <div class="footer-links">
-                    <a href="#home">Home</a>
-                    <a href="about.html">About</a>
-                    <a href="portfolio.html">Portfolio</a>
-                    <a href="contact.html">Contact</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Maya Chen. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <!-- ----------------------------------------------------------------------
+         CONTACT SECTION
+         ---------------------------------------------------------------------- -->
+    <!-- REPLACE: Contact Information & Links -->
+    <section id="contact" class="mb-12 scroll-mt-20">
+      <div class="section-header">
+        <h2 class="text-2xl sm:text-3xl font-bold text-theme-primary font-heading tracking-tight">Get In Touch</h2>
+        <div class="w-12 h-1 bg-theme-accent rounded-full mt-2 inline-block"></div>
+      </div>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 800,
-            easing: 'ease-in-out',
-            once: true,
-            offset: 100
-        });
-    </script>
-    <script src="assets/js/main.js"></script>
+      <div class="card-theme p-6 sm:p-10 text-center max-w-3xl mx-auto">
+        <h3 class="text-xl sm:text-2xl font-bold text-theme-primary font-heading mb-3">Let's Connect!</h3>
+        <p class="text-xs sm:text-sm text-theme-muted max-w-lg mx-auto mb-6 leading-relaxed">
+          I am actively seeking full-time Software Engineering roles for 2026. Whether you have a question, opportunity, or just want to connect, my inbox is always open!
+        </p>
+
+        <!-- Direct Contact Links -->
+        <div class="flex flex-wrap justify-center items-center gap-4 mb-8">
+          <!-- REPLACE: Email address -->
+          <a href="mailto:happysrs333@gmail.com" class="btn-accent px-5 py-2.5 text-sm font-semibold inline-flex items-center gap-2">
+            <i class="fa-solid fa-envelope"></i>
+            <span>happysrs333@gmail.com</span>
+          </a>
+
+          <!-- REPLACE: LinkedIn URL -->
+          <a href="https://www.linkedin.com/in/shuvam-raj-shahi" target="_blank" rel="noopener" class="btn-outline px-5 py-2.5 text-sm font-semibold inline-flex items-center gap-2">
+            <i class="fa-brands fa-linkedin"></i>
+            <span>LinkedIn Profile</span>
+          </a>
+
+          <!-- REPLACE: GitHub URL -->
+          <a href="https://github.com/ShuvamRajShahi" target="_blank" rel="noopener" class="btn-outline px-5 py-2.5 text-sm font-semibold inline-flex items-center gap-2">
+            <i class="fa-brands fa-github"></i>
+            <span>GitHub Repos</span>
+          </a>
+        </div>
+
+        <p class="text-xs text-theme-muted">
+          Based in Bhaktapur, Nepal • NPT (UTC+5:45)
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="border-t border-theme py-8 bg-theme-card text-center text-xs text-theme-muted">
+    <div class="max-w-7xl mx-auto px-4 space-y-2">
+      <p>© <span id="year">2026</span> Shuvam Raj Shahi. Built with HTML, Tailwind CSS, and Vanilla JS.</p>
+      <p class="text-[11px] opacity-75">All designs can be customized instantly using the Design Controls panel in the bottom right.</p>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       THE "TRY MANY PORTFOLIOS" FLOATING DESIGN CONTROLS PANEL (CRUCIAL)
+       ========================================================================== -->
+  
+  <!-- Trigger Button (Gear Icon bottom-right) -->
+  <button id="controls-toggle-btn" 
+          aria-label="Open Design Controls Panel"
+          class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full btn-accent shadow-2xl flex items-center justify-center text-2xl hover:scale-110 active:scale-95 transition-all">
+    <i class="fa-solid fa-gear animate-spin-slow"></i>
+  </button>
+
+  <!-- Control Panel Overlay Drawer -->
+  <div id="controls-panel" 
+       class="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-theme-card border-l border-theme shadow-2xl p-6 overflow-y-auto transform translate-x-full opacity-0 pointer-events-none flex flex-col justify-between">
+    
+    <div>
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between pb-4 border-b border-theme mb-6">
+        <div>
+          <h3 class="text-lg font-bold text-theme-primary font-heading flex items-center gap-2">
+            <i class="fa-solid fa-sliders text-theme-accent"></i> Design Controls
+          </h3>
+          <p class="text-xs text-theme-muted mt-0.5">Customize visual theme & layout instantly</p>
+        </div>
+        <button id="controls-close-btn" class="text-theme-muted hover:text-theme-accent p-2 rounded-lg text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Active Status Badge -->
+      <div class="bg-theme-secondary p-3 rounded-lg border border-theme mb-6 text-xs space-y-1">
+        <div class="flex justify-between">
+          <span class="text-theme-muted">Active Theme:</span>
+          <span id="active-theme-label" class="font-bold text-theme-accent">Minimal Light</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-theme-muted">Active Layout:</span>
+          <span id="active-layout-label" class="font-bold text-theme-accent">Standard Vertical</span>
+        </div>
+      </div>
+
+      <!-- TOGGLE 1: THEME SWITCHER (6 Distinct Color + Mood Themes) -->
+      <div class="mb-8 space-y-3">
+        <label class="text-xs font-bold uppercase tracking-wider text-theme-primary block">
+          1. Color & Mood Theme (6 Themes)
+        </label>
+        
+        <div class="space-y-2" id="theme-options">
+          
+          <!-- Theme 1 -->
+          <button data-theme-val="minimal-light" class="theme-select-btn w-full p-3 rounded-lg border border-theme flex items-center justify-between text-left hover:border-blue-500 transition-all text-xs font-medium bg-theme-secondary">
+            <div class="flex items-center space-x-3">
+              <div class="w-5 h-5 rounded-full border border-slate-300 bg-white flex items-center justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+              </div>
+              <div>
+                <span class="font-bold block text-theme-primary">Minimal Light</span>
+                <span class="text-[10px] text-theme-muted">Clean white, slate gray, blue accent</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-check text-theme-accent hidden check-icon"></i>
+          </button>
+
+          <!-- Theme 2 -->
+          <button data-theme-val="dark-dev" class="theme-select-btn w-full p-3 rounded-lg border border-theme flex items-center justify-between text-left hover:border-cyan-400 transition-all text-xs font-medium bg-theme-secondary">
+            <div class="flex items-center space-x-3">
+              <div class="w-5 h-5 rounded-full border border-slate-700 bg-slate-900 flex items-center justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+              </div>
+              <div>
+                <span class="font-bold block text-theme-primary">Dark Developer</span>
+                <span class="text-[10px] text-theme-muted">Dark slate #0f172a, neon cyan, mono font</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-check text-theme-accent hidden check-icon"></i>
+          </button>
+
+          <!-- Theme 3 -->
+          <button data-theme-val="corporate-navy" class="theme-select-btn w-full p-3 rounded-lg border border-theme flex items-center justify-between text-left hover:border-amber-500 transition-all text-xs font-medium bg-theme-secondary">
+            <div class="flex items-center space-x-3">
+              <div class="w-5 h-5 rounded-full border border-blue-900 bg-slate-950 flex items-center justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              </div>
+              <div>
+                <span class="font-bold block text-theme-primary">Corporate Navy</span>
+                <span class="text-[10px] text-theme-muted">Deep navy, gold accents, elegant serif</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-check text-theme-accent hidden check-icon"></i>
+          </button>
+
+          <!-- Theme 4 -->
+          <button data-theme-val="vibrant-creative" class="theme-select-btn w-full p-3 rounded-lg border border-theme flex items-center justify-between text-left hover:border-red-400 transition-all text-xs font-medium bg-theme-secondary">
+            <div class="flex items-center space-x-3">
+              <div class="w-5 h-5 rounded-full border border-orange-200 bg-orange-50 flex items-center justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+              </div>
+              <div>
+                <span class="font-bold block text-theme-primary">Vibrant Creative</span>
+                <span class="text-[10px] text-theme-muted">Warm off-white, coral gradient accents</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-check text-theme-accent hidden check-icon"></i>
+          </button>
+
+          <!-- Theme 5 -->
+          <button data-theme-val="glassmorphism" class="theme-select-btn w-full p-3 rounded-lg border border-theme flex items-center justify-between text-left hover:border-purple-500 transition-all text-xs font-medium bg-theme-secondary">
+            <div class="flex items-center space-x-3">
+              <div class="w-5 h-5 rounded-full border border-purple-400 bg-purple-950 flex items-center justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
+              </div>
+              <div>
+                <span class="font-bold block text-theme-primary">Glassmorphism</span>
+                <span class="text-[10px] text-theme-muted">Frosted glass, violet gradients, backdrop blur</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-check text-theme-accent hidden check-icon"></i>
+          </button>
+
+          <!-- Theme 6 -->
+          <button data-theme-val="warm-earth" class="theme-select-btn w-full p-3 rounded-lg border border-theme flex items-center justify-between text-left hover:border-amber-700 transition-all text-xs font-medium bg-theme-secondary">
+            <div class="flex items-center space-x-3">
+              <div class="w-5 h-5 rounded-full border border-amber-200 bg-amber-50 flex items-center justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-700"></span>
+              </div>
+              <div>
+                <span class="font-bold block text-theme-primary">Warm Earth</span>
+                <span class="text-[10px] text-theme-muted">Cream #faf6f0, terracotta & sage green</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-check text-theme-accent hidden check-icon"></i>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- TOGGLE 2: LAYOUT STRUCTURE SWITCHER (3 Distinct Arrangements) -->
+      <div class="mb-6 space-y-3">
+        <label class="text-xs font-bold uppercase tracking-wider text-theme-primary block">
+          2. Layout Arrangement (3 Layouts)
+        </label>
+        
+        <div class="grid grid-cols-1 gap-2.5" id="layout-options">
+          
+          <!-- Layout 1: Standard Vertical -->
+          <button data-layout-val="standard" class="layout-select-btn p-3 rounded-lg border border-theme text-left hover:border-theme-accent transition-all text-xs bg-theme-secondary flex items-start gap-3">
+            <i class="fa-solid fa-bars-staggered text-lg text-theme-accent mt-0.5"></i>
+            <div class="flex-1">
+              <span class="font-bold block text-theme-primary">Standard Vertical</span>
+              <span class="text-[10px] text-theme-muted">Full-width sections, sticky top navbar</span>
+            </div>
+            <i class="fa-solid fa-check text-theme-accent hidden check-icon"></i>
+          </button>
+
+          <!-- Layout 2: Sidebar Navigator -->
+          <button data-layout-val="sidebar" class="layout-select-btn p-3 rounded-lg border border-theme text-left hover:border-theme-accent transition-all text-xs bg-theme-secondary flex items-start gap-3">
+            <i class="fa-solid fa-table-columns text-lg text-theme-accent mt-0.5"></i>
+            <div class="flex-1">
+              <span class="font-bold block text-theme-primary">Sidebar Navigator</span>
+              <span class="text-[10px] text-theme-muted">Fixed left sidebar with quick profile & nav</span>
+            </div>
+            <i class="fa-solid fa-check text-theme-accent hidden check-icon"></i>
+          </button>
+
+          <!-- Layout 3: Centered Hero -->
+          <button data-layout-val="centered" class="layout-select-btn p-3 rounded-lg border border-theme text-left hover:border-theme-accent transition-all text-xs bg-theme-secondary flex items-start gap-3">
+            <i class="fa-solid fa-align-center text-lg text-theme-accent mt-0.5"></i>
+            <div class="flex-1">
+              <span class="font-bold block text-theme-primary">Centered Hero</span>
+              <span class="text-[10px] text-theme-muted">Full-height hero, reading-focused narrow stream</span>
+            </div>
+            <i class="fa-solid fa-check text-theme-accent hidden check-icon"></i>
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Footer / Quick Info -->
+    <div class="pt-4 border-t border-theme text-center">
+      <button id="reset-controls-btn" class="text-xs text-theme-muted hover:text-theme-accent underline transition-colors">
+        Reset to Default Settings
+      </button>
+    </div>
+
+  </div>
+
 </body>
 </html>
