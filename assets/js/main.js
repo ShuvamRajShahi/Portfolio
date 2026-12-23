@@ -69,9 +69,9 @@ function updateActiveNav() {
 
     // Add background to navbar on scroll
     if (scrollY > 50) {
-        navbar.style.background = 'rgba(15, 14, 16, 0.95)';
+        navbar.style.background = 'rgba(14, 17, 22, 0.92)';
     } else {
-        navbar.style.background = 'rgba(15, 14, 16, 0.9)';
+        navbar.style.background = 'rgba(14, 17, 22, 0.82)';
     }
 
     // Update active link
